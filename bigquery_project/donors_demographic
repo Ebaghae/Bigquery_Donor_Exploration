@@ -1,0 +1,17 @@
+--Check donations by gender
+SELECT gender, SUM(totalGivingAmount) AS totalDonations,
+ROUND(SUM(totalGivingAmount) * 100.0 / SUM(SUM(totalGivingAmount)) OVER(), 2) AS percentGender
+FROM `my-project-2027-517719.2027_project_data.Donors`
+GROUP BY gender;
+
+--Check donations by socio economic status
+SELECT socioEconomicStatus, SUM(totalGivingAmount) AS Total_donations,
+ROUND(SUM(totalGivingAmount) * 100.0 / SUM(SUM(totalGivingAmount)) OVER(), 2) AS percentStatus
+FROM `my-project-2027-517719.2027_project_data.Donors`
+GROUP BY socioEconomicStatus;
+
+--Check donations by state
+SELECT state, SUM(totalGivingAmount) AS Total_donations,
+ROUND(SUM(totalGivingAmount) * 100.0 / SUM(SUM(totalGivingAmount)) OVER(), 2) AS percentState
+FROM `my-project-2027-517719.2027_project_data.Donors`
+GROUP BY state;
